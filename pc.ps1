@@ -32,6 +32,7 @@
 
     # Hvilke slider denne skjermen skal vise
     $valg = (Read-Host 'Hvilke slider? Trykk Enter for alle, eller skriv f.eks. 1 eller 2,3') -replace '\s', ''
+    if ($valg -eq 'alle') { $valg = '' }
     if ($valg -and $valg -notmatch '^\d+(,\d+)*$') { throw "Ugyldig valg: $valg" }
     $url = if ($valg) { $Base + '?s=' + $valg } else { $Base }
 
